@@ -88,4 +88,4 @@ Run `uninstall.bat`. It removes only the Carousel Studio Pro extension folder fo
 
 ## License
 
-No open-source license has been selected yet. Unless a license is added, the source is publicly viewable but standard copyright restrictions still apply. Please contact the author before redistributing or modifying it.
+Released under the [MIT License](LICENSE). You may use, modify, distribute and include this software in commercial projects, provided the copyright and license notice are retained.
