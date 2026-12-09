@@ -1,0 +1,10 @@
+{
+  "name": "carousel-studio-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CEP extension for creating carousel animations in Adobe After Effects.",
+  "scripts": {
+    "test": "node tests/ui-payloads.test.js && node tests/mock-ae.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
