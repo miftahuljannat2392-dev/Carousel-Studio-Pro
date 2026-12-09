@@ -1,22 +1,22 @@
-# Carousel Studio Pro
+# Carousel Studio Pro v1.0.0
 
-A CEP panel for generating carousel animations in Adobe After Effects.
+A CEP extension for generating carousel animations in Adobe After Effects.
 
 **Import media → select layers → choose a style → Generate Carousel.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4) ![After Effects](https://img.shields.io/badge/After%20Effects-2022%2B-9999FF) ![Version](https://img.shields.io/badge/version-1.0.0-19d3e6)
 
-> **Project status:** The project author confirms that the extension has been tested inside Adobe After Effects and works as expected. The exact After Effects version used for that test has not been specified. The repository also includes offline Node.js tests for the panel/engine integration and mocked animation-engine behaviour.
+> **Testing:** The project owner confirms that the extension has been tested inside Adobe After Effects and that everything works as expected. The exact After Effects version used for that test was not specified. Offline Node.js regression tests were also run during release preparation and passed.
 
 ## Features
 
 - Seven carousel styles: 3D Coverflow, 3D Circular, Horizontal, Vertical, Infinite Loop, Perspective and Custom.
 - Eleven built-in presets.
 - Configurable animation timing, easing, spacing, depth, scale and effects.
-- Generates a separate composition and keeps the original source layers untouched.
+- Creates a separate composition and keeps the original source layers untouched.
 - Undo-friendly generation inside a single After Effects undo group.
 - Remembers the panel's last-used settings.
-- Works locally; no network connection or paid dependency is required by the extension.
+- Works locally; the extension does not require an internet connection or paid dependency.
 
 ## Compatibility
 
@@ -26,7 +26,7 @@ A CEP panel for generating carousel animations in Adobe After Effects.
 
 ## Installation (Windows)
 
-1. Download the repository (Code → Download ZIP) and extract it.
+1. Download the repository (**Code → Download ZIP**) and extract it.
 2. Close After Effects.
 3. Run `install.bat`.
 4. Restart After Effects.
@@ -68,15 +68,17 @@ tests/
 Requires Node.js. From the repository root:
 
 ```bash
-npm test
+cd tests
+node ui-payloads.test.js
+node mock-ae.test.js
 ```
 
-The tests exercise the real panel script with a stub DOM, feed its generated payloads into the engine test harness, and validate engine logic against a mocked After Effects scripting DOM. They are useful regression checks, but they are **not a substitute for testing in After Effects**.
+The UI test runs the panel script with a stub DOM and generates the payloads consumed by the mock-engine test. The mock test exercises the engine against a mocked After Effects scripting DOM. Both tests passed during release preparation. These automated checks are useful regression tests, but they are **not a substitute for testing in After Effects**.
 
 ## Troubleshooting
 
 - **Panel menu is missing:** Restart After Effects and confirm the extension is installed under `%APPDATA%\Adobe\CEP\extensions\CarouselStudioPro`. Check that the required `PlayerDebugMode` registry value is enabled for the relevant CSXS version.
-- **Panel is blank:** Use the panel's reload option. The included `.debug` file enables CEP remote debugging on port 8088.
+- **Panel is blank:** Right-click the panel and choose reload, then restart After Effects. If it persists, reinstall and confirm the extension files were copied completely.
 - **Engine does not respond:** Confirm that `extension/jsx/engine.jsx` is present, then close and reopen the panel.
 - **Managed computer:** Organization policies may prevent unsigned CEP extensions or registry changes.
 
